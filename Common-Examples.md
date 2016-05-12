@@ -1,4 +1,4 @@
-# Simple Dropzone
+# [Simple Dropzone](https://plnkr.co/edit/KVyzdoyeO504zKmenW1z?p=preview)
 **HTML**
 ```
 <div ng-controller="drop1Controller">
@@ -36,9 +36,10 @@ myNgApp.controller('drop1Controller', function($scope, $timeout){
 });
 ```
 
+
 ***
 
-# Dropzone with methods
+# [Dropzone with methods](https://embed.plnkr.co/OBJxKAfJBGZWLtBjRt4d/)
 **HTML**
 ```
 <div ng-controller="drop2Controller">
@@ -91,7 +92,7 @@ myNgApp.controller('drop2Controller', function($scope, $timeout){
 
 ***
 
-# Button Dropzone
+# [Button Dropzone](https://embed.plnkr.co/vnF11qzfEtSecE2fxg6F/)
 **HTML**
 ```
 <div ng-controller="drop3Controller" style="text-align:center;">
