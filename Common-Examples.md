@@ -1,4 +1,4 @@
-# [Simple Dropzone](https://plnkr.co/edit/KVyzdoyeO504zKmenW1z?p=preview)
+# [Simple Dropzone](https://embed.plnkr.co/KVyzdoyeO504zKmenW1z/)
 **HTML**
 ```
 <div ng-controller="drop1Controller">
