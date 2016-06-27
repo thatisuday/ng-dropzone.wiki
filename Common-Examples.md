@@ -110,16 +110,12 @@ myNgApp.controller('drop2Controller', function($scope, $timeout){
 }
 #buttonDropzone .dropzone{
 	opacity: 0;
-	margin: 0;
-	padding: 0;
-	min-width: 0;
-	min-height: 0;
-	width: auto;
 	top: 0;
 	right: 0;
 	bottom: 0;
 	left: 0;
 	position: absolute;
+        z-index:2;
 }
 ```
 
@@ -128,6 +124,8 @@ myNgApp.controller('drop2Controller', function($scope, $timeout){
 myNgApp.controller('drop3Controller', function($scope, $timeout){
 	$scope.dzOptions = {
 		hiddenInputContainer : '#buttonDropzone'
+                clickable : true,
+                previewsContainer : false,
 	};
 	
 	$scope.dzCallbacks = {
