@@ -96,36 +96,26 @@ myNgApp.controller('drop2Controller', function($scope, $timeout){
 **HTML**
 ```
 <div ng-controller="drop3Controller" style="text-align:center;">
-	<button id="buttonDropzone" style="position:relative;">
-		<div id="dropzone3" class="dropzone" options="dzOptions" callbacks="dzCallbacks" ng-dropzone></div>
-		Upload Profile Pic
-	</button>
+	<button id="buttonDropzone">Upload Photos</button>
+	<div id="dropzone3" class="dropzone" options="dzOptions" callbacks="dzCallbacks" ng-dropzone></div>
 </div>
 ```
 
 **CSS**
 ```
-#buttonDropzone{
-	position:relative;
-}
-#buttonDropzone .dropzone{
-	opacity: 0;
-	top: 0;
-	right: 0;
-	bottom: 0;
-	left: 0;
-	position: absolute;
-        z-index:2;
+#buttonDropzone {
+	display:none;
 }
 ```
 
 **JavaScript**
 ```
+// Dropzone 3 (button dropzone)
 myNgApp.controller('drop3Controller', function($scope, $timeout){
 	$scope.dzOptions = {
-		hiddenInputContainer : '#buttonDropzone'
-                clickable : true,
-                previewsContainer : false,
+		previewsContainer : false,
+		clickable : '#buttonDropzone', 
+		autoProcessQueue : false
 	};
 	
 	$scope.dzCallbacks = {
