@@ -5,4 +5,4 @@ This means that a user can drag and drop a file onto it, and the file gets uploa
 
 ***
 
-**__ngDropzone__** is angular directive developed by Uday Hiwarale for above project.
+**__ng-dropzone__** is angular directive developed by Uday Hiwarale for above project.
