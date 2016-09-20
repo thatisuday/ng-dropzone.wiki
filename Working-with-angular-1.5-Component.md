@@ -37,3 +37,6 @@ myNgApp.component('myComp', {
 });
 ```
 
+***
+
+### [Preview](https://rawgit.com/thatisuday/ng-dropzone/master/demo/component.html)
