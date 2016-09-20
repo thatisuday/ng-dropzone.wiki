@@ -5,10 +5,10 @@
 ```
 
 ```js
-<script>
+<script type="text/javascript">
 	Dropzone.autoDiscover = false;
 	var myNgApp = angular.module('myNgApp', ['thatisuday.dropzone']);
-	
+
 	// Global dropzone config (optional)
 	myNgApp.config(function(dropzoneOpsProvider){
 		dropzoneOpsProvider.setOptions({
@@ -20,7 +20,7 @@
 			dictResponseError : 'Could not upload this photo'
 		});
 	});
-	
+
 	// Controller
 	myNgApp.controller('dropController', function($scope, $timeout){
 		
@@ -54,8 +54,14 @@
 	    	$scope.myDz = $scope.dzMethods.getDropzone();
 
 	    	// emit `addedfile` event with mock files
+	    	// emit `complete` event for mockfile as they are already uploaded
+	    	// decrease `maxFiles` count by one as we keep adding mock file
+	    	// push mock file dropzone
 	    	$scope.mockFiles.forEach(function(mockFile){
 	    		$scope.myDz.emit('addedfile', mockFile);
+	    		$scope.myDz.emit('complete', mockFile);
+	    		$scope.myDz.options.maxFiles = $scope.myDz.options.maxFiles - 1;
+	    		$scope.myDz.files.push(mockFile);
 	    	});
 
 	    });
@@ -66,10 +72,8 @@
 			'addedfile' : function(file){
 				// If added file is a mock file
 				// create thumbnail from url provided by server in mock file array
-				// decrease `maxFiles` count by one as we keep adding mock file
 				if(file.isMock){
 					$scope.myDz.createThumbnailFromUrl(file, file.serverImgUrl, null, true);
-					$scope.myDz.options.maxFiles = $scope.myDz.options.maxFiles - 1;
 				}
 			}
 		};
