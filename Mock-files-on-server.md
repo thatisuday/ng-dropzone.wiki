@@ -66,7 +66,11 @@
 			'addedfile' : function(file){
 				// If added file is a mock file
 				// create thumbnail from url provided by server in mock file array
-				if(file.isMock) $scope.myDz.createThumbnailFromUrl(file, file.serverImgUrl, null, true);
+				// decrease `maxFiles` count by one as we keep adding mock file
+				if(file.isMock){
+					$scope.myDz.createThumbnailFromUrl(file, file.serverImgUrl, null, true);
+					$scope.myDz.options.maxFiles = $scope.myDz.options.maxFiles - 1;
+				}
 			}
 		};
 	});
