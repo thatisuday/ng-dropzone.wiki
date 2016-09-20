@@ -81,3 +81,13 @@
 </script>
 ```
 
+***
+
+### [Preview](https://rawgit.com/thatisuday/ng-dropzone/master/demo/server-mock.html)
+
+***
+
+### Precautions
+
+Dropzone is made to upload files, not as previewer. Hence only populate Dropzone if total number of files to contain on a server is fixed or set `maxFiles` value to a big number like `999999999` which means there is no file upload limit (_do not use null_). Do not use manual upload, as mock file is not a Dropzone File object. Hence uploading mock file JavaScript object along with File object will cause Dropzone or internal server error.
+
