@@ -1,0 +1,75 @@
+```html
+<div ng-controller="dropController">
+	<div class="dropzone" options="dzOptions" callbacks="dzCallbacks" methods="dzMethods" ng-dropzone></div>
+</div>
+```
+
+```js
+<script>
+	Dropzone.autoDiscover = false;
+	var myNgApp = angular.module('myNgApp', ['thatisuday.dropzone']);
+	
+	// Global dropzone config (optional)
+	myNgApp.config(function(dropzoneOpsProvider){
+		dropzoneOpsProvider.setOptions({
+			url : '/upload',
+			acceptedFiles : 'image/jpeg, images/jpg, image/png',
+			addRemoveLinks : true,
+			dictDefaultMessage : 'Click to add or drop photos (10 max)',
+			dictRemoveFile : 'Remove photo',
+			dictResponseError : 'Could not upload this photo'
+		});
+	});
+	
+	// Controller
+	myNgApp.controller('dropController', function($scope, $timeout){
+		
+		// dropzone instance options
+		$scope.dzOptions = {
+			paramName : 'photo',
+			maxFilesize : '10',
+			maxFiles : '10'
+		};
+		
+
+		// files to mock
+		// file name can be random string
+		// set size to a number lower that maxFilesize
+		// set isMock to true, as this will help us identify if any added file is mock file
+		var demoThumbUrl = "http://i.imgur.com/BwTuOlQ.jpg";
+		$scope.mockFiles = [
+			{name:'mock_file_1', size : 5000, isMock : true, serverImgUrl : demoThumbUrl},
+			{name:'mock_file_2', size : 5000, isMock : true, serverImgUrl : demoThumbUrl},
+			{name:'mock_file_2', size : 5000, isMock : true, serverImgUrl : demoThumbUrl}
+		];
+
+
+		// setting methods transport object
+		// wrap methods in $timeout to call methods after current digest cycle
+		$scope.myDz = null;
+		$scope.dzMethods = {};
+	    $timeout(function(){
+	    	
+	    	// get dropzone instance to emit some events
+	    	$scope.myDz = $scope.dzMethods.getDropzone();
+
+	    	// emit `addedfile` event with mock files
+	    	$scope.mockFiles.forEach(function(mockFile){
+	    		$scope.myDz.emit('addedfile', mockFile);
+	    	});
+
+	    });
+
+
+	    // setting callbacks
+		$scope.dzCallbacks = {
+			'addedfile' : function(file){
+				// If added file is a mock file
+				// create thumbnail from url provided by server in mock file array
+				if(file.isMock) $scope.myDz.createThumbnailFromUrl(file, file.serverImgUrl, null, true);
+			}
+		};
+	});
+</script>
+```
+
